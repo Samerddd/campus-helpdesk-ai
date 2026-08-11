@@ -1,0 +1,26 @@
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+# بيانات تدريب تجريبية (رسائل وأقسامها)
+X_train = [
+    "I forgot my password and cannot login to the portal",
+    "When is the course registration deadline for next semester?",
+    "There is an error with my tuition fee payment invoice"
+]
+y_train = ["IT", "Academic", "Financial"]
+
+# تحويل النصوص إلى أرقام باستخدام تقنية حقيبة الكلمات (Bag of Words)
+vectorizer = CountVectorizer()
+X_train_counts = vectorizer.fit_transform(X_train)
+
+# تدريب نموذج تصنيف بسيط (Naive Bayes)
+classifier = MultinomialNB()
+classifier.fit(X_train_counts, y_train)
+
+# اختبار النموذج على رسالة جديدة
+test_message = ["I cannot access my student account password"]
+test_counts = vectorizer.transform(test_message)
+prediction = classifier.predict(test_counts)
+
+print(f"Message: {test_message[0]}")
+print(f"Predicted Department: {prediction[0]}")
